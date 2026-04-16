@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Productos index{% endblock %}
+
+{% block body %}
+<div id="contenedor">
+
+<h1>Historial de movimientos de {{ producto.nombre }}</h1>
+
+<table>
+    <tr>
+        <th>Fecha</th>
+        <th>Cantidad Cambiada</th>
+        <th>Usuario</th>
+    </tr>
+
+    {% for log in historial %}
+        <tr>
+            <td>{{ log.fecha|date('d/m/Y') }}</td>
+            <td>{{ log.cantidadCambiada }}</td>
+            <td>{{ log.user.email }} </td>
+        </tr>
+    {% endfor %}
+</table>
+
+
+<a href="{{ path('app_index') }}">Volver al index</a>
+    </div>
+{% endblock %}

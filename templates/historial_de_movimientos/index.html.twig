@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}HistorialDeMovimientos index{% endblock %}
+
+{% block body %}
+    <h1>HistorialDeMovimientos index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Producto</th>
+                <th>Cantidad_cambiada</th>
+                <th>Fecha</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for historial_de_movimiento in historial_de_movimientos %}
+            <tr>
+                <td>{{ historial_de_movimiento.id }}</td>
+                <td>{{ historial_de_movimiento.producto }}</td>
+                <td>{{ historial_de_movimiento.cantidadCambiada }}</td>
+                <td>{{ historial_de_movimiento.fecha ? historial_de_movimiento.fecha|date('Y-m-d') : '' }}</td>
+                <td>
+                    <a href="{{ path('app_historial_de_movimientos_show', {'id': historial_de_movimiento.id}) }}">show</a>
+                    <a href="{{ path('app_historial_de_movimientos_edit', {'id': historial_de_movimiento.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="5">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_historial_de_movimientos_new') }}">Create new</a>
+{% endblock %}

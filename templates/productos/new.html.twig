@@ -1,0 +1,61 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nuevo Producto{% endblock %}
+
+{% block body %}
+<div id="contenedor">
+
+    <h1>Crear nuevo producto</h1>
+
+    <div id="mensaje" style="display:none; padding:10px; margin-bottom:10px; border-radius:5px;"></div>
+
+    {{ include('productos/_form.html.twig', {'button_label': 'Crear'}) }}
+
+    <a href="{{ path('app_productos_index') }}">Volver al listado</a>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+    const form = document.querySelector('form');
+    const mensaje = document.getElementById('mensaje');
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const response = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest'
+            }
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+
+            mensaje.style.display = 'block';
+            mensaje.style.background = '#d4edda';
+            mensaje.style.color = '#155724';
+            mensaje.textContent = `Producto "${data.nombre}" creado correctamente. Redirigiendo...`;
+
+            // 🔥 REDIRECCIÓN AUTOMÁTICA
+            setTimeout(() => {
+                window.location.href = "{{ path('app_productos_index') }}";
+            }, 1200);
+
+        } else {
+            mensaje.style.display = 'block';
+            mensaje.style.background = '#f8d7da';
+            mensaje.style.color = '#721c24';
+            mensaje.textContent = 'Error al crear el producto';
+        }
+    });
+
+});
+</script>
+
+{% endblock %}
+
+

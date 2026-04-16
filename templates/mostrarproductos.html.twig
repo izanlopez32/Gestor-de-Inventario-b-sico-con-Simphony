@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Productos index{% endblock %}
+
+{% block body %}
+<div id="contenedor">
+
+    <h1>Escoge un producto</h1>
+
+        <table class="table">
+        <thead>
+            <tr>
+            </tr>
+        </thead>
+        <tbody>
+        {% for producto in productos %}
+            <tr>
+                <td><a href="{{ path('muestra', {'id': producto.id}) }}">{{ producto.nombre }}</a></td>
+</tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+<a href="{{ path('app_index') }}">Volver al index</a>
+    </div>
+{% endblock %}

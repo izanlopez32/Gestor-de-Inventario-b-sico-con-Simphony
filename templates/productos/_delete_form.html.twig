@@ -1,0 +1,6 @@
+{# templates/productos/_delete_form.html.twig #}
+<form id="delete-form" method="post" action="{{ path('app_productos_delete', {'id': producto.id}) }}">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ producto.id) }}">
+    <input type="submit" value="Delete" class="btn btn-danger">
+</form>
+

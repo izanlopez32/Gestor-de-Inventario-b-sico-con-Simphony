@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Categorias{% endblock %}
+
+{% block body %}
+<div id="contenedor">
+
+    <h1>Create new Categorias</h1>
+
+    {{ include('categorias/_form.html.twig') }}
+
+    <a href="{{ path('app_categorias_index') }}">back to list</a>
+    </div>
+{% endblock %}

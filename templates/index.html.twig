@@ -1,0 +1,57 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Portada{% endblock %}
+
+{% block body %}
+<div class="flex justify-self-center flex-col gap-6 text-center bg-mediumslateblue w-auto h-auto p-12 rounded-2xl">
+    {% if app.user %}
+        <div class="mb-3">
+            You are logged in as {{ app.user.userIdentifier }}, <a href="{{ logout_path() }}">Logout</a>
+        </div>
+    {% endif %}
+    <h1 class="text-3xl font-bold underline">Resumen del almacén</h1>
+
+    <h2>Total de artículos - <strong>{{ totalArticulos }}</strong></h2>
+    <h2>Productos con menos existencias</h2>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Cantidad</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for producto in productosMenos %}
+                <tr>
+                    <td>{{ producto.nombre }}</td>
+                    <td>{{ producto.cantidad }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <h2>Últimos movimientos</h2>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Producto</th>
+        <th>Cantidad Cambiada</th>
+                <th>User</th>
+                <th>Fecha</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for mov in ultimosMovimientos %}
+                <tr>
+                    <td>{{ mov.producto }}</td>
+                    <td>{{ mov.cantidadCambiada }}</td>
+                    <td>{{ mov.user.email }}</td>
+                    <td>{{ mov.fecha|date('d/m/Y') }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+<a href="{{ path('mostrar_productos') }}">Comprobar historial de un producto</a>
+<a href="{{ path('app_productos_index')}}">Redireccion hacia el index de productos</a>
+</div>
+{% endblock %}
+

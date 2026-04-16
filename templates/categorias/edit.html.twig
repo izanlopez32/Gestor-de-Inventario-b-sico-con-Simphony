@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edicion de Categorias{% endblock %}
+
+{% block body %}
+<div id="contenedor">
+    <h1>Edicion de Categorias</h1>
+
+    {{ include('categorias/_form.html.twig', {'button_label': 'Update'}) }}
+    {{ include('categorias/_delete_form.html.twig') }}
+    <a href="{{ path('app_categorias_index') }}">back to list</a>
+
+    </div>
+{% endblock %}

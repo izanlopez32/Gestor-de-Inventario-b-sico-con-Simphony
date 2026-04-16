@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit HistorialDeMovimientos{% endblock %}
+
+{% block body %}
+    <h1>Edit HistorialDeMovimientos</h1>
+
+    {{ include('historial_de_movimientos/_form.html.twig', {'button_label': 'Update'}) }}
+
+    <a href="{{ path('app_historial_de_movimientos_index') }}">back to list</a>
+
+    {{ include('historial_de_movimientos/_delete_form.html.twig') }}
+{% endblock %}

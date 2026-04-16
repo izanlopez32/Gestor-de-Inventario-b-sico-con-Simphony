@@ -1,0 +1,83 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Productos{% endblock %}
+
+{% block body %}
+<div id="contenedor">
+
+    <h1>Productos</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ producto.id }}</td>
+            </tr>
+            <tr>
+                <th>Nombre</th>
+                <td>{{ producto.nombre }}</td>
+            </tr>
+            <tr>
+                <th>Cantidad</th>
+                <td class="{% if producto.cantidad > 5 %}
+                    stock_correcto
+                {% elseif producto.cantidad <= 5 and producto.cantidad > 1 %}
+                    stock_escaso
+                {% else %}
+                    stock_cero
+                {% endif %}">
+                    {{ producto.cantidad }}
+                </td>
+            </tr>
+            <tr>
+                <th>Descripcion</th>
+                <td>{{ producto.descripcion }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_productos_index') }}">back to list</a>
+    <a href="{{ path('app_productos_edit', {'id': producto.id}) }}">edit</a>
+
+{% if is_granted('ROLE_ADMIN') %}
+{{ include('productos/_delete_form.html.twig', { producto: producto }) }}
+
+<script>
+    const form = document.getElementById('delete-form');
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        if (!confirm('¿Estás seguro de que quieres eliminar este producto?')) {
+            return;
+        }
+
+        try {
+            const response = await fetch(form.action, {
+                method: 'POST',
+                body: new FormData(form),
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                window.location.href = "{{ path('app_productos_index') }}";
+            } else {
+                alert(data.error ?? 'Error al eliminar el producto');
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            alert('Error: ' + error.message);
+        }
+    });
+</script>
+{% endif %}
+</div>
+
+
+{% endblock %}
+
+

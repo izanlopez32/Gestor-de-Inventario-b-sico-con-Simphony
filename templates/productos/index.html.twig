@@ -1,0 +1,101 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Productos index{% endblock %}
+
+{% block body %}
+<div id="contenedor">
+
+    <h1>Productos index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nombre</th>
+                <th>Cantidad</th>
+                <th>Descripcion</th>
+                <th>Estado_stock</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for producto in productos %}
+            <tr>
+                <td>{{ producto.id }}</td>
+                <td>{{ producto.nombre }}</td>
+
+                {# Añadimos ID para actualizar la cantidad #}
+                <td id="cantidad-{{ producto.id }}"
+                    class="{% if producto.cantidad > 5 %}
+                        stock_correcto
+                    {% elseif producto.cantidad <= 5 and producto.cantidad >= 1 %}
+                        stock_escaso
+                    {% else %}
+                        stock_cero
+                    {% endif %}">
+                    {{ producto.cantidad }}
+                </td>
+
+                <td>{{ producto.descripcion }}</td>
+
+                <td>
+                    {% if producto.cantidad > 5 %}
+                        Stock Correcto :D
+                    {% elseif producto.cantidad <= 5 and producto.cantidad >= 1 %}
+                        Ultimas unidades D:
+                    {% else %}
+                        Agotado :(
+                    {% endif %}
+                </td>
+
+                <td>
+                    <a href="{{ path('app_productos_show', {'id': producto.id}) }}">Mostrar</a> |
+                    <a href="{{ path('app_productos_edit', {'id': producto.id}) }}">Editar</a> |
+
+                    {# Cambiamos el enlace por un botón #}
+                    <button class="btn-reponer" data-id="{{ producto.id }}"><a>Reposición Rápida</a></button>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_productos_new') }}">Crear producto</a>
+    <a href="{{ path('app_index') }}">Volver a Index</a>
+</div>
+
+{# 🔥 AQUÍ VA EL JAVASCRIPT #}
+<script>
+document.querySelectorAll('.btn-reponer').forEach(btn => {
+    btn.addEventListener('click', async () => {
+
+        const id = btn.dataset.id;
+
+        const response = await fetch(`/productos/${id}/anadicion`, {
+            method: 'POST',
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest'
+            }
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+            const celda = document.querySelector(`#cantidad-${id}`);
+            celda.textContent = data.nuevaCantidad;
+
+            // Cambiar color según stock
+            if (data.nuevaCantidad > 5) {
+                celda.className = 'stock_correcto';
+            } else if (data.nuevaCantidad >= 1) {
+                celda.className = 'stock_escaso';
+            } else {
+                celda.className = 'stock_cero';
+            }
+        }
+    });
+});
+</script>
+
+{% endblock %}
+

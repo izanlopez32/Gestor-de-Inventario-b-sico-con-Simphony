@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New HistorialDeMovimientos{% endblock %}
+
+{% block body %}
+    <h1>Create new HistorialDeMovimientos</h1>
+
+    {{ include('historial_de_movimientos/_form.html.twig') }}
+
+    <a href="{{ path('app_historial_de_movimientos_index') }}">back to list</a>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}HistorialDeMovimientos{% endblock %}
+
+{% block body %}
+    <h1>HistorialDeMovimientos</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ historial_de_movimiento.id }}</td>
+            </tr>
+            <tr>
+                <th>Producto</th>
+                <td>{{ historial_de_movimiento.producto }}</td>
+            </tr>
+            <tr>
+                <th>Cantidad_cambiada</th>
+                <td>{{ historial_de_movimiento.cantidadCambiada }}</td>
+            </tr>
+            <tr>
+                <th>Fecha</th>
+                <td>{{ historial_de_movimiento.fecha ? historial_de_movimiento.fecha|date('Y-m-d') : '' }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_historial_de_movimientos_index') }}">back to list</a>
+
+    <a href="{{ path('app_historial_de_movimientos_edit', {'id': historial_de_movimiento.id}) }}">edit</a>
+
+    {{ include('historial_de_movimientos/_delete_form.html.twig') }}
+{% endblock %}

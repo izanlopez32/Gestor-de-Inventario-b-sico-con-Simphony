@@ -1,0 +1,72 @@
+{# Extiende la plantilla base de tu aplicación #}
+{% extends 'base.html.twig' %}
+
+{# Define el título de la página #}
+{% block title %}Edit Productos{% endblock %}
+
+{# Contenido principal de la página #}
+{% block body %}
+<div id="contenedor">
+
+    {# Encabezado de la página #}
+    <h1>Edit Productos</h1>
+
+    {# Incluye el formulario de edición del producto
+       - productos/_form.html.twig es una plantilla reutilizable
+       - Se le pasa el texto del botón como parámetro #}
+    {{ include('productos/_form.html.twig', {'button_label': 'Update'}) }}
+
+    {# Enlace para volver al listado de productos #}
+    <a href="{{ path('app_productos_index') }}">back to list</a>
+
+</div>
+<script>
+document.querySelector('form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const form = e.target;
+
+    const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: {'X-Requested-With': 'XMLHttpRequest'}
+    });
+
+    const data = await response.json();
+
+    if (data.success) {
+        window.location.href = "{{ path('app_productos_index') }}";
+    }
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+    const deleteForm = document.getElementById('delete-form');
+
+    if (!deleteForm) return; // Si no es admin, no existe
+
+    deleteForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const response = await fetch(deleteForm.action, {
+            method: 'POST',
+            body: new FormData(deleteForm),
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest'
+            }
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+            window.location.href = "{{ path('app_productos_index') }}";
+        } else {
+            alert(data.error ?? 'Error al eliminar el producto');
+        }
+    });
+
+});
+</script>
+
+{% endblock %}
